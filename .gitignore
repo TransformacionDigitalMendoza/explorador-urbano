@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.venv*/
+venv/
+__pycache__/
+*.pyc
+.cache/
+public/api/alquileres.json
