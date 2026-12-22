@@ -1,0 +1,55 @@
+.panel {
+  margin: 16px 20px;
+  padding: 14px 16px;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+}
+.titulo {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gray-700);
+}
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.fila {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+}
+.nombre {
+  font-weight: 600;
+  color: var(--gray-900);
+}
+.ok {
+  color: #047857;
+}
+.loading {
+  color: var(--gray-600);
+}
+.error {
+  color: #b91c1c;
+  overflow-wrap: anywhere;
+}
+.reintentar {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  font: 600 14px/1 var(--font);
+  color: var(--gray-900);
+  background: var(--primary);
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+.reintentar:hover {
+  background: var(--primary-dark);
+}

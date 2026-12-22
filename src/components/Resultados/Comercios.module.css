@@ -1,0 +1,444 @@
+
+/* ======================================
+   CONTENEDOR GENERAL
+====================================== */
+
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.contenedor * {
+  box-sizing: border-box;
+}
+
+.tarjeta {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.titulo {
+  margin: 0 0 14px;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ======================================
+   ENCABEZADOS DE GRUPOS
+====================================== */
+
+.grupoCompetencia,
+.grupoOtros {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 0;
+  margin-top: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.grupoCompetencia {
+  color: #15803d;
+}
+
+.grupoOtros {
+  color: #475569;
+}
+
+.grupoCompetencia > span,
+.grupoOtros > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 25px;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.grupoCompetencia > span {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.grupoOtros > span {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* ======================================
+   TARJETAS DE COMERCIOS
+====================================== */
+
+.comercioCard {
+  appearance: none;
+  -webkit-appearance: none;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 9px;
+  padding: 12px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+
+  color: #334155;
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.comercioCard:hover {
+  background: #f8fafc;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+.comercioCard[aria-pressed="true"] {
+  background: #fff7ed;
+  border-color: #fdba74;
+}
+
+.comercioCard:focus-visible {
+  outline: 2px solid #f7921e;
+  outline-offset: 2px;
+}
+
+/* ======================================
+   NOMBRE Y CLASIFICACIÓN
+====================================== */
+
+.comercioHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.comercioNombre {
+  flex: 1;
+  min-width: 0;
+  color: #0f172a;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.comercioHeader > span {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ======================================
+   DIRECCIÓN
+====================================== */
+
+.comercioDireccion {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* ======================================
+   ACTIVIDADES COMERCIALES
+====================================== */
+
+.actividades {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+}
+
+.actividad {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ======================================
+   PIE DE TARJETA
+====================================== */
+
+.comercioFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-top: 3px;
+  padding-top: 9px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.antiguedad {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ======================================
+   INDICADORES COMERCIALES
+====================================== */
+
+.kpis {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+
+  min-width: 0;
+  min-height: 75px;
+  padding: 12px;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.kpi small {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.kpi strong {
+  color: #0f172a;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.kpi strong.verde {
+  color: #16a34a;
+}
+
+.kpi strong.compacto {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* ======================================
+   LEYENDA DEL MAPA
+====================================== */
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  width: 100%;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.leyenda > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.puntoVerde,
+.puntoNaranja,
+.puntoAzul,
+.puntoMixto {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.puntoVerde {
+  background: #22c55e;
+}
+
+.puntoNaranja {
+  background: #f7921e;
+}
+
+.puntoAzul {
+  background: #3b82f6;
+}
+
+.puntoMixto {
+  background: #3b82f6;
+  border: 2px solid #22c55e;
+}
+
+/* ======================================
+   RADIO DE BÚSQUEDA
+====================================== */
+
+.radioHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #334155;
+}
+
+.radioValor {
+  color: #f7921e;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.slider {
+  width: 100%;
+  margin: 15px 0 8px;
+  accent-color: #f7921e;
+  cursor: pointer;
+}
+
+.sliderLabels {
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.btnRefrescar {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  margin-top: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  background: #f8fafc;
+  color: #475569;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnRefrescar:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.btnRefrescar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ======================================
+   MENSAJES Y ESTADOS
+====================================== */
+
+.nota {
+  margin: 6px 0;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 10px;
+  color: #64748b;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.placeholderIcono {
+  color: #cbd5e1;
+  font-size: 30px;
+}
+
+.error {
+  padding: 10px;
+  background: #fef2f2;
+  border-radius: 7px;
+  color: #b91c1c;
+  font-size: 11px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #f7921e;
+  border-radius: 50%;
+  animation: girarComercios 0.8s linear infinite;
+}
+
+@keyframes girarComercios {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comercioCard {
+    transition: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}

@@ -1,0 +1,33 @@
+.popup :global(.maplibregl-popup-content) {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.popup :global(.maplibregl-popup-tip) { display: none; }
+.accion {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #d97706;
+  color: white;
+  font: bold 21px Georgia, serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #0f172a33;
+  animation: pulso 1.8s ease-out infinite;
+}
+.accion:hover { background: #b45309; }
+.accion:focus-visible { outline: 2px solid #92400e; outline-offset: 4px; }
+.consultado { animation: none; }
+@keyframes pulso {
+  0% { box-shadow: 0 0 0 0 #d9770680; }
+  75%, 100% { box-shadow: 0 0 0 9px #d9770600; }
+}
+@media (prefers-reduced-motion: reduce) { .accion { animation: none; } }
+.grupo{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.casa{appearance:none;display:grid;place-items:center;width:32px;height:32px;border:2px solid white;border-radius:50%;background:#7c3aed;color:white;font:bold 25px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0f172a33}
+.casa:hover{background:#6d28d9}
+.casa:focus-visible{outline:2px solid #5b21b6;outline-offset:4px}

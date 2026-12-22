@@ -1,0 +1,41 @@
+.tarjeta {
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #bae6fd;
+  border-radius: 9px;
+  background: #f0f9ff;
+  color: #334155;
+  font-size: 12px;
+}
+.encabezado { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.encabezado > strong { font-size: 13px; color: #0f172a; }
+.tarjeta button {
+  color: #0369a1;
+  background: #fff;
+  border: 1px solid #bae6fd;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+.tarjeta button[aria-pressed="true"] { color: #fff; background: #0369a1; border-color: #0369a1; }
+.tarjeta button:focus-visible { outline: 2px solid #0284c7; outline-offset: 2px; }
+.modos { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 10px 0; }
+.leyenda { display: grid; gap: 7px; margin: 10px 0; }
+.leyenda span { display: flex; align-items: center; gap: 7px; line-height: 1.35; }
+.leyenda i { display: block; width: 13px; height: 13px; flex-shrink: 0; border-radius: 3px; }
+.lote { border: 2px solid #ea580c; }
+.base { background: #0891b2; }
+.altura { background: #2563eb; }
+.referencia { background: #f59e0b; }
+.maximo { border: 2px solid #0284c7; background: #bae6fd; }
+.minimo { border: 2px dashed #0f766e; background: #99f6e4; }
+.retiros { border: 2px dashed #9333ea; }
+.cotas { display: grid; gap: 5px; border-top: 1px solid #bae6fd; padding-top: 10px; margin-top: 10px; }
+.cotas div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.cotas b { text-align: right; overflow-wrap: anywhere; }
+.cotas small, .nota { color: #475569; font-size: 11px; line-height: 1.5; }
+.nota { margin: 10px 0 0; }
+.aviso { color: #92400e; background: #fffbeb; border-radius: 4px; padding: 7px; margin: 6px 0 0; line-height: 1.45; }
+.lateral { border: 2px dashed #be185d; }
+.posterior { border: 2px dashed #b45309; }

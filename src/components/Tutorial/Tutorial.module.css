@@ -1,0 +1,63 @@
+/* Se conserva el botón de ayuda junto a la identidad del explorador. */
+.ayuda {
+  flex: 0 0 auto; display: grid; place-items: center;
+  width: 32px; height: 32px; padding: 0;
+  border: 1px solid #fed7aa; border-radius: 50%;
+  background: #fff7ed; color: #9a4a00;
+  font: 700 18px/1 system-ui, sans-serif; cursor: pointer;
+}
+.ayuda:hover { background: #ffedd5; }
+.ayuda:focus-visible, .tarjeta button:focus-visible { outline: 2px solid #c2410c; outline-offset: 3px; }
+
+/* Evita que los controles del mapa queden debajo de los buscadores flotantes. */
+.mapa [aria-label="Controles de vista del mapa"] { top: var(--guia-controles-top, 12px); }
+.mapa :global(.maplibregl-ctrl-top-right) { top: var(--guia-controles-top, 0px); }
+
+.dialogo {
+  position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
+  width: 100%; max-width: none;
+  height: 100%; max-height: none;
+  overflow: hidden; background: transparent; color: #0f172a;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+.dialogo::backdrop { background: transparent; }
+.oscurecer { position: absolute; inset: 0; background: rgb(15 23 42 / 65%); }
+.foco {
+  position: fixed; pointer-events: none; box-sizing: border-box;
+  border-radius: 10px; border: 2px solid #fb923c;
+  box-shadow: 0 0 0 9999px rgb(15 23 42 / 65%), 0 0 0 5px rgb(251 146 60 / 27%);
+}
+.tarjeta {
+  position: fixed; z-index: 1; box-sizing: border-box;
+  width: min(390px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px); overflow-y: auto;
+  padding: 20px; background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 16px; box-shadow: 0 14px 55px #0f172a50;
+}
+.encabezado { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.paso { color: #64748b; font-size: 12px; font-weight: 600; }
+.cerrar {
+  font: 25px/1 system-ui, sans-serif; width: 34px; height: 34px;
+  border: 0; border-radius: 8px; background: #f1f5f9; color: #475569; cursor: pointer;
+}
+.cerrar:hover { background: #e2e8f0; }
+.progreso { height: 4px; overflow: hidden; background: #e2e8f0; border-radius: 5px; margin: 12px 0 18px; }
+.progreso span { display: block; height: 100%; background: #f7921e; }
+.tarjeta h2 { color: #0f172a; font-size: 21px; line-height: 1.25; margin: 0 0 10px; font-weight: 750; outline: none; }
+.tarjeta p { margin: 0 0 11px; font-size: 14px; color: #334155; line-height: 1.55; }
+.tarjeta p.detalle { background: #fff7ed; border-left: 3px solid #f7921e; color: #7c2d12; font-size: 12px; padding: 9px 11px; border-radius: 5px; }
+.acciones { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 20px; }
+.navegacion { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-left: auto; }
+.acciones button {
+  min-height: 40px; font: 600 13px/1.3 system-ui, sans-serif;
+  padding: 8px 12px; border-radius: 8px; cursor: pointer;
+}
+.omitir { background: transparent; border: 0; color: #64748b; padding-left: 0 !important; }
+.anterior { background: white; color: #334155; border: 1px solid #cbd5e1; }
+.primario { background: #f7921e; color: #422006; border: 1px solid #e77e0d; }
+.primario:hover { background: #ffad4c; }
+@media (max-width: 400px) {
+  .tarjeta { padding: 15px; }
+  .tarjeta h2 { font-size: 19px; }
+  .acciones { margin-top: 12px; }
+}

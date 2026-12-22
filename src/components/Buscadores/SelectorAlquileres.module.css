@@ -1,0 +1,5 @@
+.campo{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0}
+.campo label{font-size:10px;font-weight:600;color:#64748b;white-space:nowrap}
+.campo select{height:36px;width:100%;min-width:0;border:1px solid #e2e8f0;border-radius:7px;background:#f8fafc;color:#334155;padding:0 8px;font:inherit;font-size:12px}
+.campo select:focus{outline:2px solid #8b5cf6;outline-offset:1px}
+.retry{position:absolute;top:100%;left:0;font-size:11px;color:#b91c1c;background:white;border:1px solid #fecaca;border-radius:6px;padding:4px 8px;cursor:pointer}

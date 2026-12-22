@@ -1,0 +1,16 @@
+.panel{display:flex;flex-direction:column;gap:12px;color:#334155;font-size:12px}
+.panel h3{margin:0;font-size:15px;color:#0f172a}
+.panel p{margin:0;line-height:1.5}
+.aviso{padding:9px 10px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;color:#5b21b6}
+.tarjeta{display:flex;flex-direction:column;gap:8px;border:1px solid #e2e8f0;border-radius:10px;padding:12px;background:#fff}
+.tarjeta small{font-weight:700;color:#6d28d9}
+.tarjeta strong{font-size:13px;color:#0f172a;line-height:1.4}
+.precio{font-size:21px;font-weight:700;color:#0f172a}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.datos span{display:flex;flex-direction:column;gap:3px;background:#f8fafc;padding:7px;border-radius:6px;color:#64748b}
+.datos b{color:#334155}
+.estado{color:#64748b;font-size:11px}
+.link,.btn,.btnSec{display:block;text-align:center;padding:8px 10px;border-radius:7px;border:1px solid #8b5cf6;color:#6d28d9;background:white;font-size:12px;text-decoration:none;cursor:pointer;font-weight:600}
+.btn{background:#7c3aed;color:white}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.encabezado{display:flex;justify-content:space-between;gap:8px}

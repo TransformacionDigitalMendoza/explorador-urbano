@@ -1,0 +1,268 @@
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btnFiltros,
+.btnLimpiar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #fed7aa;
+  border-radius: 24px;
+  background: #fff7ed;
+  color: #9a4a00;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnFiltros {
+  flex: 1;
+}
+
+.btnLimpiar {
+  font-size: 18px;
+  padding: 6px 14px;
+}
+
+.btnFiltros:disabled,
+.btnLimpiar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.badge {
+  background: #f7921e;
+  color: white;
+  border-radius: 12px;
+  padding: 2px 8px;
+}
+
+.filtrosActivos {
+  padding: 10px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  font-size: 11px;
+  color: #92400e;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.chip {
+  padding: 4px 8px;
+  border: 1px solid #fed7aa;
+  border-radius: 16px;
+  background: white;
+  color: #9a3412;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* MODAL */
+
+.modal {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 32px));
+  max-height: 85dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: white;
+  color: #0f172a;
+  box-shadow: 0 18px 60px #00000030;
+  overflow: hidden;
+}
+
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal::backdrop {
+  background: #0f172a88;
+  backdrop-filter: blur(3px);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.modalHeader h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.modalHeader p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.cerrar {
+  border: none;
+  background: #f1f5f9;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  color: #475569;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.controles {
+  padding: 16px 20px;
+}
+
+.buscador {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 24px;
+  background: #f8fafc;
+  color: #0f172a;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.buscador:focus {
+  border-color: #f7921e;
+}
+
+.seleccionAcciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.seleccionAcciones button {
+  padding: 6px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  background: #f8fafc;
+  color: #475569;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.seleccionAcciones span {
+  margin-left: auto;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.lista {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 20px 16px;
+}
+
+.grupo {
+  margin-bottom: 16px;
+}
+
+.grupoHeader {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 12px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.grupoVerde {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.actividad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 8px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.actividad:hover {
+  background: #f8fafc;
+}
+
+.actividad input {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  accent-color: #f7921e;
+}
+
+.nombre {
+  flex: 1;
+}
+
+.cantidad {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.btnCancelar,
+.btnAplicar {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 24px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnCancelar {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.btnAplicar {
+  background: #f7921e;
+  color: white;
+}
+
+.btnAplicar:hover {
+  background: #e7820d;
+}
+
+.mensaje {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}

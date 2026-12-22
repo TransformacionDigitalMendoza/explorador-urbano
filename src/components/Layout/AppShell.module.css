@@ -1,0 +1,251 @@
+
+
+.app {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-rows: minmax(0, 1fr);
+
+  width: 100%;
+  height: 100dvh;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.app * {
+  box-sizing: border-box;
+}
+
+/* MAPA PRINCIPAL */
+
+.main {
+  position: relative;
+
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+}
+
+/* PANEL DERECHO */
+
+.resultados {
+  position: relative;
+
+  grid-column: 2;
+  grid-row: 1;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  background: #ffffff;
+  border-left: 1px solid #e2e8f0;
+
+  overflow: hidden;
+}
+
+/* BARRA FLOTANTE */
+
+.topbar {
+  position: absolute;
+
+  top: 12px;
+  left: 12px;
+  right: 12px;
+
+  z-index: 30;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  gap: 14px;
+  padding: 10px 14px;
+
+  width: auto;
+  height: auto;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  box-shadow: 0 4px 18px #0f172a15;
+
+  overflow: visible;
+}
+
+/* MARCA */
+
+.marca {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 9px;
+
+  margin: 0;
+  padding: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  background: #f7921e;
+  color: #ffffff;
+
+  border-radius: 9px;
+
+  font-size: 22px;
+}
+
+.marcaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin: 0;
+
+  font-size: 10px;
+
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.separador {
+  flex-shrink: 0;
+  align-self: stretch;
+
+  width: 1px;
+
+  background: #e2e8f0;
+}
+
+/* BUSCADORES */
+
+.buscadores {
+  flex: 1;
+
+  width: auto;
+  height: auto;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: visible;
+}
+
+/* PANTALLAS MEDIANAS */
+
+@media (max-width: 1350px) {
+
+  .marcaTexto {
+    display: none;
+  }
+
+  .topbar {
+    gap: 10px;
+    padding: 10px;
+  }
+
+}
+
+/* TABLETS */
+
+@media (max-width: 1023px) {
+
+  .app {
+    display: block;
+  }
+
+  .main {
+    width: 100%;
+    height: 100%;
+  }
+
+  .resultados {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 20;
+
+    width: 100%;
+    height: auto;
+
+    border-left: none;
+
+    overflow: visible;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .topbar {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .marcaTexto {
+    display: flex;
+  }
+
+  .separador {
+    display: none;
+  }
+
+  .buscadores {
+    flex-basis: 100%;
+  }
+
+}

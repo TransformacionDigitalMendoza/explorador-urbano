@@ -1,0 +1,438 @@
+
+/* DISTRIBUCIÓN HORIZONTAL */
+
+.barraHorizontal {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 0.85fr)
+    minmax(0, 1.3fr)
+    minmax(0, 1fr)
+    auto;
+
+  align-items: end;
+
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+
+  overflow: visible;
+}
+
+.barraHorizontal * {
+  box-sizing: border-box;
+}
+
+/* CAMPOS */
+
+.campo,
+.campoUso {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  background: transparent;
+}
+
+.campo label,
+.campoUso label {
+  margin: 0;
+  padding: 0;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* INPUTS */
+
+.inputConBoton {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  gap: 4px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.inputConBoton input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+
+  padding: 8px 10px;
+  margin: 0;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+
+  background: #f8fafc;
+
+  color: #334155;
+
+  font: inherit;
+  font-size: 12px;
+
+  outline: none;
+}
+
+.inputConBoton input::placeholder {
+  color: #94a3b8;
+}
+
+.inputConBoton input:focus {
+  background: #ffffff;
+
+  border-color: #f7921e;
+
+  box-shadow: 0 0 0 2px #f7921e15;
+}
+
+/* BOTONES */
+
+.btnBuscar,
+.btnDropdown,
+.btnLimpiar {
+  appearance: none;
+
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  height: 36px;
+
+  margin: 0;
+  padding: 0 10px;
+
+  background: #ffffff;
+  color: #64748b;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background 0.15s;
+}
+
+.btnBuscar {
+  width: 36px;
+  padding: 0;
+}
+
+.btnDropdown {
+  width: 32px;
+  padding: 0;
+}
+
+.btnLimpiar {
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.btnBuscar:hover:not(:disabled),
+.btnDropdown:hover:not(:disabled),
+.btnLimpiar:hover {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #c66b0a;
+}
+
+.btnBuscar:disabled,
+.btnDropdown:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btnBuscar svg,
+.btnDropdown svg,
+.btnLimpiar svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  width: auto;
+
+  margin: 0;
+  padding: 0;
+}
+
+.flecha,
+.flechaAbierta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 0.15s;
+}
+
+.flechaAbierta {
+  transform: rotate(180deg);
+}
+
+/* DROPDOWN FLOTANTE */
+
+.dropdown {
+  position: absolute;
+
+  top: calc(100% + 8px);
+  right: 0;
+  left: auto;
+
+  z-index: 100;
+
+  width: 360px;
+  min-width: 100%;
+  max-width: 420px;
+
+  max-height: 340px;
+
+  padding: 6px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  box-shadow: 0 8px 24px #0f172a20;
+
+  scrollbar-width: thin;
+}
+
+.dropdownHeader {
+  position: sticky;
+
+  top: -6px;
+  z-index: 1;
+
+  padding: 10px;
+
+  background: #ffffff;
+
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* OPCIONES DEL DROPDOWN */
+
+.opcionUso {
+  appearance: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 11px 10px;
+  margin: 0;
+
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  border-radius: 5px;
+
+  background: #ffffff;
+  color: #334155;
+
+  font: inherit;
+  font-size: 12px;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.opcionUso:hover,
+.opcionActiva,
+.opcionUso:focus-visible {
+  background: #fff7ed;
+  color: #92400e;
+}
+
+.opcionUso:focus-visible {
+  outline: 1px solid #f7921e;
+}
+
+.nombreUso {
+  flex: 1;
+
+  min-width: 0;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.cantidadZonas {
+  flex-shrink: 0;
+
+  padding: 4px 7px;
+
+  border-radius: 10px;
+
+  background: #f1f5f9;
+  color: #64748b;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.sinResultados {
+  padding: 20px 10px;
+
+  font-size: 12px;
+
+  color: #64748b;
+  text-align: center;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .barraHorizontal {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .campoUso {
+    grid-column: 1;
+  }
+
+  .dropdown {
+    left: 0;
+    right: auto;
+
+    width: 240px;
+    max-width: 80vw;
+
+    max-height: 40dvh;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .flecha,
+  .flechaAbierta {
+    transition: none;
+  }
+
+}
+
+/* Sugerencia contextual sin modificar la altura de la barra. */
+.campoSugerido label {
+  color: #b45309;
+}
+.campoSugerido .inputConBoton input,
+.campoSugerido .btnDropdown {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+  box-shadow: 0 0 0 2px #f59e0b22;
+}
+.sugerenciaCompetencia {
+  position: absolute;
+  z-index: 90;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  min-width: 100%;
+  max-width: 85vw;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid #fbbf24;
+  border-radius: 9px;
+  background: #fffaf0;
+  color: #92400e;
+  font-size: 11px;
+  line-height: 1.45;
+  box-shadow: 0 5px 16px #0f172a18;
+}
+.sugerenciaCompetencia strong {
+  font-size: 12px;
+}
+.contextoUso {
+  margin-bottom: 3px;
+  color: #92400e;
+}
+.btnQuitarUso {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #e2e8f0;
+  background: #fff;
+  color: #b45309;
+  padding: 9px 10px;
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.btnQuitarUso:hover,
+.btnQuitarUso:focus-visible {
+  background: #fff7ed;
+}
+@media (max-width: 600px) {
+  .sugerenciaCompetencia {
+    left: 0;
+    right: auto;
+    width: 240px;
+    max-width: 80vw;
+  }
+}
+
+/* En pantallas intermedias distribuir sin encimar los cinco controles. */
+@media (min-width: 601px) and (max-width: 1000px) {
+  .barraHorizontal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
