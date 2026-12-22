@@ -16,7 +16,7 @@ import { useSugerenciaIndicadores } from './useSugerenciaIndicadores';
 
 export function MapView() {
   const reducedMotion = useReducedMotion();
-  const { containerRef, map } = useMapLibre();
+  const { containerRef, map, errorMapa } = useMapLibre();
 useCapasZonificacion(map);
 useCapasComercios(map);
 useCapasPOI(map);
@@ -80,8 +80,16 @@ useCapasPOI(map);
       </div>
 
       {!map && (
-        <div className={styles.loading} role="status">
-          Cargando mapa…
+        <div className={styles.loading} role={errorMapa ? 'alert' : 'status'}>
+          {errorMapa ? (
+            <div className={styles.errorMapa}>
+              <strong>No se pudo mostrar el mapa</strong>
+              <p>{errorMapa}</p>
+              <button type="button" className={styles.btn} onClick={() => window.location.reload()}>
+                Recargar página
+              </button>
+            </div>
+          ) : 'Cargando mapa…'}
         </div>
       )}
     </div>

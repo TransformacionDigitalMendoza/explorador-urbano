@@ -32,14 +32,19 @@ export function useMapLibre() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const [map, setMap] = useState<MLMap | null>(null);
+  const [errorMapa, setErrorMapa] = useState<string | null>(null);
 
   useEffect(() => {
 
     if (!containerRef.current) return;
 
-    const instance = new MLMap({
+    const container = containerRef.current;
+    let instance: MLMap;
+    setErrorMapa(null);
+    try {
+      instance = new MLMap({
 
-      container: containerRef.current,
+      container,
 
       // Mapa vectorial gratuito y minimalista.
       style: BASE_STYLE,
@@ -69,6 +74,16 @@ export function useMapLibre() {
       },
 
     });
+    } catch (error) {
+      // MapLibre exige WebGL2. Un error de la GPU no debe desmontar React.
+      container.replaceChildren();
+      console.error('No se pudo inicializar el mapa', error);
+      const detalle = error instanceof Error ? error.name + ' ' + error.message : '';
+      setErrorMapa(/webgl|gpu/i.test(detalle)
+        ? 'El mapa necesita WebGL2. Activá la aceleración por hardware de tu navegador o probá en otro equipo compatible.'
+        : 'No se pudo inicializar el mapa. Recargá la página o probá en otro navegador.');
+      return;
+    }
 
     // ======================================
     // CONTROLES DE NAVEGACIÓN
@@ -115,5 +130,6 @@ export function useMapLibre() {
   return {
     containerRef,
     map,
+    errorMapa,
   };
 }
